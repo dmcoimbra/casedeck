@@ -1,0 +1,71 @@
+/* Ketel One · 75LAB — palco, navegação e sumário */
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { height: 100%; }
+body { background: #14130E; overflow: hidden; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+
+#stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; transform: translate(-50%, -50%); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+.slide h1, .slide h2, .slide h3 { font-weight: inherit; }
+.slide table { border-collapse: collapse; }
+.slide th, .slide td { padding: .45em .7em; text-align: left; vertical-align: top; border-bottom: 1px solid #D2C8B0; }
+.slide th { font-weight: 700; }
+.slide x-shape, .slide x-icon { display: block; }
+
+/* controles */
+#ctl { position: fixed; top: 14px; right: 14px; z-index: 20; display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 16px; border-radius: 999px; background: rgba(35, 34, 26, .86); backdrop-filter: blur(8px); color: #F5F1E7; font: 500 14px/1 'Instrument Sans', Arial, sans-serif; box-shadow: 0 6px 24px rgba(0, 0, 0, .25); opacity: .35; transition: opacity .25s; }
+#ctl:hover, #ctl:focus-within, body.mexeu #ctl { opacity: 1; }
+#ctl .marca { display: flex; align-items: center; gap: 6px; margin-right: 8px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 20px; }
+#ctl .marca i { color: #DCD37E; font-style: normal; }
+.logo75 { display: inline-block; width: 44px; height: 22px; background: currentColor; -webkit-mask: url(../img/75lab.png) center/contain no-repeat; mask: url(../img/75lab.png) center/contain no-repeat; }
+#ctl button { background: transparent; border: 0; color: inherit; padding: 6px 10px; border-radius: 999px; }
+#ctl #ant, #ctl #prox { font-size: 22px; line-height: 16px; }
+#ctl button:hover { background: rgba(255, 255, 255, .12); }
+#abrir { border: 1px solid #B07A3B !important; }
+#num { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; color: #D9D5C3; }
+#barra { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 20; background: rgba(255, 255, 255, .06); }
+#prog { height: 100%; width: 0; background: #B07A3B; transition: width .4s ease; }
+
+/* sumário */
+#sumario { position: fixed; inset: 0; z-index: 30; background: rgba(20, 19, 14, .95); color: #F5F1E7; overflow: auto; font-family: 'Instrument Sans', Arial, sans-serif; }
+.sum-in { max-width: 1180px; margin: 0 auto; padding: 48px 32px 64px; }
+.sum-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.sum-top p { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 52px; }
+#fechar { background: transparent; color: #DCD37E; border: 1px solid #B07A3B; border-radius: 999px; padding: 8px 16px; }
+#lista { columns: 2 420px; column-gap: 48px; }
+.cap { break-inside: avoid; margin-bottom: 24px; }
+.cap h3 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #DCD37E; margin-bottom: 6px; }
+.cap button { display: flex; gap: 12px; width: 100%; text-align: left; background: transparent; border: 0; color: #D9D5C3; padding: 6px 8px; border-radius: 6px; font-size: 15px; line-height: 1.35; }
+.cap button b { color: #B5B09A; font-weight: 500; min-width: 22px; font-variant-numeric: tabular-nums; }
+.cap button:hover, .cap button.atual { background: #302F22; color: #F5F1E7; }
+
+/* celular em pé: telas empilhadas, rolagem vertical */
+body.cel { overflow: auto; }
+body.cel #stage { position: static; transform: none !important; width: auto; height: auto; }
+body.cel .slide { position: relative; opacity: 1; visibility: visible; zoom: var(--z, .2); }
+body.cel #ctl { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); opacity: 1; }
+body.cel #ant, body.cel #prox, body.cel #num, body.cel .marca { display: none; }
+body.cel #ctl { padding: 4px; }
+body.cel #barra { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.on { transition: none; }
+  .on .rise, .on .fade { animation: none !important; }
+}
+
+/* ampliar renders (capítulo Criação) */
+.slide img[data-zoom] { cursor: zoom-in; transition: filter .2s; }
+.slide img[data-zoom]:hover { filter: brightness(1.04) saturate(1.05); }
+#zoom { position: fixed; inset: 0; z-index: 40; background: rgba(20, 19, 14, .94); display: flex; align-items: center; justify-content: center; font-family: 'Instrument Sans', Arial, sans-serif; }
+#zoom[hidden] { display: none; }
+#zoom figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 92vw; max-height: 92vh; }
+#zoom img { max-width: 92vw; max-height: 84vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, .45); background: #2c2b22; }
+#zoom figcaption { color: #D9D5C3; font-size: 15px; letter-spacing: .3px; }
+#zoom button { position: absolute; background: rgba(48, 47, 34, .9); color: #F5F1E7; border: 1px solid #B07A3B; border-radius: 999px; cursor: pointer; }
+#zoom .z-ant, #zoom .z-prox { top: 50%; transform: translateY(-50%); width: 52px; height: 52px; font-size: 28px; line-height: 1; }
+#zoom .z-ant { left: 22px; } #zoom .z-prox { right: 22px; }
+#zoom .z-fechar { top: 18px; right: 22px; padding: 8px 16px; font-size: 14px; }
+#zoom .z-cont { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #B5B09A; font-size: 13px; font-variant-numeric: tabular-nums; }
+body.zoom-on #ctl { opacity: 0 !important; pointer-events: none; }

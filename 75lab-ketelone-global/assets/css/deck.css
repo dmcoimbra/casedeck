@@ -1,0 +1,73 @@
+/* Ketel One · 75LAB — corte executivo de 10 telas
+   Acréscimos sobre telas.css (KV) e app.css (palco). Bilíngue EN/PT. */
+
+/* ---- bilíngue: só uma língua fica no fluxo ---- */
+html[data-lang="en"] [data-l="pt"],
+html[data-lang="pt"] [data-l="en"] { display: none !important; }
+
+#lang { border: 1px solid #B07A3B !important; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+#lang b { color: #DCD37E; font-weight: 600; }
+#lang span { opacity: .45; }
+
+/* ---- blocos do corte ---- */
+.imp { display: flex; align-items: flex-start; gap: 16px; border-top: 2px solid #B07A3B; padding-top: 18px; margin-top: auto; }
+.imp .et { flex: none; font-size: 20px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #8A5A2B; padding-top: 4px; }
+.imp p { font-family: 'Instrument Serif', Georgia, serif; font-size: 36px; line-height: 1.12; color: #23221A; }
+.dk .imp { border-top-color: #DCD37E; }
+.dk .imp .et { color: #DCD37E; }
+.dk .imp p { color: #F5F1E7; }
+.cu .imp { border-top-color: #23221A; }
+.cu .imp .et, .cu .imp p { color: #23221A; }
+
+/* figura de peça: imagem sangrada + legenda sobre o palco */
+.sangra { position: absolute; top: 0; height: 1080px; object-fit: cover; object-position: center; display: block; }
+
+.cap-peca { display: flex; flex-direction: column; gap: 6px; }
+.cap-peca .pl { font-size: 19px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #8A5A2B; }
+.cap-peca .nm { font-family: 'Instrument Serif', Georgia, serif; font-size: 32px; line-height: 1.05; color: #23221A; }
+.cap-peca .ds { font-size: 19px; line-height: 1.35; color: #6E6A58; }
+.dk .cap-peca .pl { color: #DCD37E; }
+.dk .cap-peca .nm { color: #F5F1E7; }
+.dk .cap-peca .ds { color: #B5B09A; }
+
+/* ficha técnica em pares rótulo/valor, sem travessão */
+.ficha { display: flex; flex-direction: column; gap: 0; }
+.ficha div { display: flex; gap: 18px; padding: 11px 0; border-bottom: 1px solid #D2C8B0; }
+.ficha dt, .ficha .k { flex: none; width: 148px; font-size: 18px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #8A5A2B; padding-top: 3px; }
+.ficha dd, .ficha .v { margin: 0; font-size: 21px; line-height: 1.3; color: #3A3829; }
+.dk .ficha div { border-bottom-color: #4A4835; }
+.dk .ficha .k { color: #DCD37E; }
+.dk .ficha .v { color: #D9D5C3; }
+
+/* cartão de frente (quem somos): o 3º é rede de parceiros, e mostra isso */
+.frente { display: flex; flex-direction: column; gap: 12px; padding: 26px 28px; background: #FBF9F3; border: 1.5px solid #E2DAC6; box-sizing: border-box; }
+.frente.rede { background: transparent; border: 2px dashed #B07A3B; }
+.frente .n { font-size: 40px; }
+.frente .ct { font-size: 30px; }
+.frente .it { font-size: 20px; line-height: 1.38; }
+.frente .sel { font-size: 16px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #8A5A2B; margin-top: auto; }
+
+/* assinatura */
+.assina { display: flex; gap: 72px; align-items: flex-start; }
+.assina .bloco { display: flex; flex-direction: column; gap: 7px; }
+.assina .nome { font-family: 'Instrument Serif', Georgia, serif; font-size: 46px; line-height: 1.05; color: #F5F1E7; }
+.assina .cargo { font-size: 21px; letter-spacing: 1.4px; text-transform: uppercase; color: #DCD37E; }
+.assina a, .assina .dado { font-size: 26px; line-height: 1.45; color: #D9D5C3; text-decoration: none; }
+.assina a:hover { color: #DCD37E; text-decoration: underline; }
+.selo75 { display: inline-block; width: 128px; height: 64px; background: #DCD37E; -webkit-mask: url(../img/75lab.png) center/contain no-repeat; mask: url(../img/75lab.png) center/contain no-repeat; }
+
+/* aviso de retrato no celular herdado do app.css (body.cel empilha as telas) */
+
+/* etiqueta sobre a imagem sangrada */
+.tag-peca { position: absolute; bottom: 42px; display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; background: rgba(35,34,26,.82); backdrop-filter: blur(6px); color: #F5F1E7; }
+.tag-peca b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.05; }
+.tag-peca span { font-size: 16px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #DCD37E; }
+
+/* bloco de argumento (tela comercial) */
+.arg { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 28px 30px; background: rgba(245,241,231,.66); border: 1.5px solid #23221A; box-sizing: border-box; }
+.arg .ct { font-size: 32px; }
+.arg .it { font-size: 20px; line-height: 1.4; }
+
+/* sumário opaco: no original o fundo translúcido deixava a lâmina vazar atrás da lista */
+#sumario { background: #14130E; }
+body.cel #ctl .marca { display: none; }   /* no original o #ctl vencia o body.cel e a marca ficava na barra do celular */

@@ -1,0 +1,128 @@
+/* KV 75LAB · “A coquetelaria encontra o varejo”
+   Linguagem própria inspirada em códigos de Ketel One: preto-oliva, creme,
+   cítrico, cobre do alambique e tons botânicos. */
+:root {
+  --ol: #23221A;      /* preto-oliva */
+  --ol2: #302F22;     /* cartão escuro */
+  --cr: #F5F1E7;      /* creme */
+  --cr2: #E8E1CF;     /* creme 2 */
+  --br: #FBF9F3;      /* cartão claro */
+  --li: #DCD37E;      /* cítrico */
+  --pe: #F4C39B;      /* pêssego */
+  --cu: #8A5A2B;      /* cobre (texto) */
+  --cuL: #B07A3B;     /* cobre (traço) */
+  --tx: #3A3829;
+  --txd: #D9D5C3;
+  --mu: #6E6A58;
+}
+
+body { font-family: 'Instrument Sans', Arial, sans-serif; color: #3A3829; }
+
+.slide {
+  padding: 112px 128px 160px;
+  background: #F5F1E7;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+
+/* fundos */
+.slide.dk { background: #23221A; color: #D9D5C3; }
+.slide.cu { background: #DCD37E; color: #23221A; }
+.slide.pe { background: #F4C39B; color: #23221A; }
+.slide.alt { background: #E8E1CF; }
+
+/* tipografia */
+.head { display: flex; flex-direction: column; gap: 14px; }
+.eb { font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #8A5A2B; display: flex; align-items: center; gap: 14px; }
+.eb::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: #DCD37E; border: 3px solid #8A5A2B; box-sizing: border-box; flex: none; }
+.t { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.02; letter-spacing: -0.5px; color: #23221A; }
+.t i, .stmt i, .disp i { font-style: italic; color: #8A5A2B; }
+.disp { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 136px; line-height: .95; letter-spacing: -1.5px; color: #F5F1E7; }
+.stmt { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 68px; line-height: 1.08; color: #23221A; }
+.lead { font-size: 30px; line-height: 1.42; color: #3A3829; }
+.tx { font-size: 24px; line-height: 1.45; color: #3A3829; }
+.ct { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.05; color: #23221A; }
+.n { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 52px; line-height: .95; color: #8A5A2B; }
+.big { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 132px; line-height: .95; letter-spacing: -2px; color: #8A5A2B; }
+.lbl { font-size: 24px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #8A5A2B; }
+.note { font-size: 24px; line-height: 1.4; color: #6E6A58; font-style: italic; }
+
+.dk .eb, .dk .lbl, .dk .n, .dk .big { color: #DCD37E; }
+.dk .eb::before { background: #23221A; border-color: #DCD37E; }
+.dk .t, .dk .stmt, .dk .ct, .dk .disp { color: #F5F1E7; }
+.dk .t i, .dk .stmt i, .dk .disp i { color: #DCD37E; }
+.dk .lead, .dk .tx { color: #D9D5C3; }
+.dk .note { color: #B5B09A; }
+.cu .eb, .cu .lbl, .cu .t, .cu .stmt, .cu .lead, .cu .tx, .cu .ct, .cu .n, .pe .eb, .pe .lbl, .pe .t, .pe .stmt, .pe .lead, .pe .tx, .pe .ct, .pe .n { color: #23221A; }
+.cu .eb::before, .pe .eb::before { background: #F5F1E7; border-color: #23221A; }
+.cu .disp, .pe .disp { color: #23221A; }
+.cu .t i, .cu .stmt i, .pe .t i, .pe .stmt i { color: #5E3D1C; }
+.cu .note, .pe .note { color: #3A3829; }
+
+/* rodapé: linha de balcão com rodela */
+.foot { position: absolute; left: 128px; bottom: 60px; width: 1664px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #D2C8B0; padding-top: 16px; box-sizing: border-box; }
+.foot .fl { font-size: 24px; color: #6E6A58; display: flex; align-items: center; gap: 12px; }
+.foot .fl:first-child::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: #DCD37E; border: 3px solid #B07A3B; box-sizing: border-box; flex: none; }
+.dk .foot { border-top: 2px solid #4A4835; }
+.dk .foot .fl { color: #B5B09A; }
+.cu .foot, .pe .foot { border-top: 2px solid #23221A; }
+.cu .foot .fl, .pe .foot .fl { color: #23221A; }
+.cu .foot .fl:first-child::before, .pe .foot .fl:first-child::before { background: #F5F1E7; border-color: #23221A; }
+.pg::after { content: counter(page); }
+
+/* blocos */
+.row { display: flex; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+.grid { display: grid; gap: 24px; }
+.card { background: #FBF9F3; border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; border: 1.5px solid #E2DAC6; }
+.alt .card { background: #F5F1E7; }
+.dk .card { background: #302F22; border: 1.5px solid #45432F; }
+.cu .card, .pe .card { background: #F5F1E7; border: 1.5px solid #23221A; }
+.card.plain { border: 1.5px solid #E2DAC6; }
+.box { border: 2px solid #B07A3B; border-radius: 28px; padding: 32px 40px; box-sizing: border-box; }
+.dk .box { border: 2px solid #DCD37E; }
+.pill { font-size: 24px; font-weight: 600; color: #F5F1E7; background: #8A5A2B; padding: 6px 20px; border-radius: 999px; align-self: flex-start; }
+.pill.nv { background: #23221A; color: #F5F1E7; }
+.pill.ln { background: #DCD37E; color: #23221A; }
+.rule { height: 3px; width: 140px; background: #B07A3B; border-radius: 2px; }
+.dk .rule { background: #DCD37E; }
+
+.it { font-size: 24px; line-height: 1.45; color: #3A3829; }
+.dk .it { color: #D9D5C3; }
+.it b { color: #23221A; }
+.dk .it b { color: #F5F1E7; }
+
+/* tabelas */
+.tbl { width: 100%; font-size: 24px; color: #3A3829; }
+.tbl tr.hd { background: #23221A; color: #F5F1E7; }
+.tbl tr.zb { background: #EEE8D8; }
+
+/* KV: ornamentos */
+.orn { position: absolute; }
+.arch { border-radius: 999px 999px 0 0; }
+
+/* carta (agenda) */
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; }
+.mi { display: flex; align-items: baseline; gap: 18px; padding: 18px 0; border-bottom: 1.5px dashed #C9BE9F; }
+.mi .n { font-size: 44px; width: 64px; flex: none; }
+.mi .ct { font-size: 40px; }
+.mi .dots { flex: 1; border-bottom: 3px dotted #B07A3B; transform: translateY(-8px); }
+.mi .pp { font-size: 24px; color: #6E6A58; font-variant-numeric: tabular-nums; }
+
+/* receita (abertura de capítulo) */
+.rec { display: flex; flex-direction: column; gap: 12px; }
+.rec p { font-size: 26px; line-height: 1.3; display: flex; gap: 14px; align-items: baseline; }
+.rec p::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; flex: none; transform: translateY(-4px); }
+
+/* movimento na chegada */
+.on .rise { animation: rise 650ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.on .fade { animation: fadein 800ms ease both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes fadein { from { opacity: 0; } }
+.on .spin { animation: spinin 1400ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes spinin { from { opacity: 0; transform: rotate(-70deg) scale(.85); } }
+.on .up { animation: upin 900ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes upin { from { opacity: 0; transform: translateY(60px); } }
