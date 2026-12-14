@@ -182,6 +182,81 @@ section.ink .prem>div{background:rgba(251,250,247,.06);border-top-color:var(--li
 section.ink .prem .n{color:var(--lime)}
 section.ink .prem h4,section.ink .prem p{color:rgba(251,250,247,.9)}
 @media (max-width:720px){.prem{grid-template-columns:1fr;gap:14px}}
+</style><style>
+/* ===== Plano de voo 2027 — tema claro. Sobrescreve apres.css só neste deck. ===== */
+:root{
+  --ink:#2B3139; --paper:#FFFFFF; --paper2:#F4F6F8; --white:#FFFFFF;
+  --blue:#1F5FA8; --blueD:#17487F; --blueT:#EAF1F9;
+  --green:#117A5E; --greenD:#0D6149; --greenT:#E7F2EE;
+  --lime:#1F5FA8; --lime2:#1F5FA8;
+  --teal:#117A5E; --teal-t:#0D6149; --teal-d:#117A5E;
+  --neg:#17487F; --neg-t:#17487F; --neg-d:#17487F; --lav:#117A5E;
+  --line:rgba(43,49,57,.15); --line2:rgba(43,49,57,.07); --mut:rgba(43,49,57,.62);
+}
+body{background:#fff;color:var(--ink)}
+
+.topbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.topnav a{color:rgba(43,49,57,.66)}
+.topnav a:hover{background:var(--blueT);color:var(--blue)}
+.topnav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;color:var(--blue)}
+.mark{color:var(--ink)} .mark b{color:var(--blue)}
+.conf{color:rgba(43,49,57,.5)}
+
+.hero{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.hero::after{background:var(--blueT);opacity:.8}
+.hero h1{color:var(--ink)} .hero h1 em{color:var(--blue)}
+.hero .lede{color:rgba(43,49,57,.78)}
+.meta{border-top-color:var(--line)}
+.meta dt{color:rgba(43,49,57,.52)} .meta dd{color:var(--ink)}
+
+.eyebrow,.eyebrow.ink,.hero .eyebrow,section.ink .eyebrow{color:rgba(43,49,57,.55)}
+.eyebrow::before,.eyebrow.ink::before,.hero .eyebrow::before,
+section.ink .eyebrow::before{background:var(--blue)}
+
+section{background:#fff;color:var(--ink)}
+section.ink{background:var(--paper2);color:var(--ink);border-top:1px solid var(--line)}
+section.ink p,section h2,section h3,section h4{color:var(--ink)}
+section.ink p{color:rgba(43,49,57,.80)}
+section.ink .hl{color:var(--blue);background:none}
+section.ink .steps li::before{background:var(--blue);color:#fff}
+.steps li::before{background:var(--blue);color:#fff}
+section.ink .steps p{color:rgba(43,49,57,.72)}
+section.ink ol.q li::before{border-color:rgba(43,49,57,.3);color:rgba(43,49,57,.62)}
+ol.q li::before{border-color:rgba(43,49,57,.3);color:rgba(43,49,57,.62)}
+section.ink .box .neg,section.ink .prose .neg{color:var(--blueD)}
+section.ink .box .pos,section.ink .prose .pos{color:var(--green)}
+
+.box{background:#fff;border-left:3px solid var(--blue);box-shadow:0 1px 2px rgba(43,49,57,.06)}
+.box .t{color:var(--blue)}
+.box.alerta{border-left-color:var(--blueD)} .box.alerta .t{color:var(--blueD)}
+.box.ok{border-left-color:var(--green)} .box.ok .t{color:var(--green)}
+section.ink .box{background:#fff;border-left-color:var(--blue);color:var(--ink)}
+section.ink .box,section.ink .box p{color:rgba(43,49,57,.84)}
+section.ink .box .t{color:var(--blue)}
+section.ink .box.alerta{border-left-color:var(--blueD)}
+section.ink .box.alerta .t{color:var(--blueD)}
+section.ink .box.ok{border-left-color:var(--green)}
+section.ink .box.ok .t{color:var(--green)}
+
+.kpis{background:var(--line)}
+.kpi{background:#fff;color:var(--ink)}
+.kpi .k{color:rgba(43,49,57,.55)} .kpi .v{color:var(--ink)}
+.kpi .s{color:rgba(43,49,57,.6)}
+.kpi.teal{background:var(--greenT)} .kpi.teal .v{color:var(--greenD)}
+.kpi.teal .k{color:rgba(13,97,73,.8)} .kpi.teal .s{color:rgba(43,49,57,.7)}
+
+table{background:#fff}
+thead th{background:var(--paper2);color:rgba(43,49,57,.62);border-bottom:1px solid var(--line)}
+section.ink thead th{background:#EDF0F3}
+tbody td{border-color:var(--line2);color:var(--ink)}
+tbody tr.tot td{background:var(--paper2)}
+.n.pos{color:var(--green);font-weight:700}
+.n.neg,td.neg,.neg{color:var(--blueD);font-weight:700}
+
+footer{background:var(--paper2);color:rgba(43,49,57,.62);border-top:1px solid var(--line)}
+footer .mark{color:var(--ink)} footer p{color:rgba(43,49,57,.62)}
+footer .fine{color:rgba(43,49,57,.5)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style></head><body>
 
 <div class="topbar"><div class="wrap">
@@ -249,20 +324,20 @@ não alivia nada.</p>
 </div>
 <div style="margin:38px 0 10px">
 <svg viewBox="0 0 760 560" role="img" aria-label="Diagrama de intersecção entre as quatro empresas do grupo" style="width:100%;height:auto;display:block">
-  <circle cx="275" cy="190" r="142" fill="#C0EE4E" fill-opacity=".30" stroke="#C0EE4E" stroke-width="2"/>
-  <circle cx="485" cy="190" r="142" fill="#49D9C6" fill-opacity=".30" stroke="#49D9C6" stroke-width="2"/>
-  <circle cx="275" cy="370" r="142" fill="#C7B5F1" fill-opacity=".30" stroke="#C7B5F1" stroke-width="2"/>
-  <circle cx="485" cy="370" r="142" fill="#F09078" fill-opacity=".30" stroke="#F09078" stroke-width="2"/>
-  <text x="186" y="116" fill="#C0EE4E" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">75 LAB</text>
-  <text x="186" y="140" fill="#FBFAF7" fill-opacity=".72" font-family="Space Grotesk,sans-serif" font-size="14">trade marketing</text>
-  <text x="524" y="116" fill="#49D9C6" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">MKT</text>
-  <text x="524" y="140" fill="#FBFAF7" fill-opacity=".72" font-family="Space Grotesk,sans-serif" font-size="14">marketing e mídia</text>
-  <text x="186" y="446" fill="#C7B5F1" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">TECH</text>
-  <text x="186" y="470" fill="#FBFAF7" fill-opacity=".72" font-family="Space Grotesk,sans-serif" font-size="14">software e SaaS</text>
-  <text x="524" y="446" fill="#F09078" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">3 MÃOS</text>
-  <text x="524" y="470" fill="#FBFAF7" fill-opacity=".72" font-family="Space Grotesk,sans-serif" font-size="14">livros e representação</text>
-  <text x="380" y="272" fill="#FBFAF7" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700" text-anchor="middle">o mesmo</text>
-  <text x="380" y="296" fill="#FBFAF7" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700" text-anchor="middle">cliente</text>
+  <circle cx="275" cy="190" r="142" fill="#1F5FA8" fill-opacity=".19" stroke="#1F5FA8" stroke-width="2"/>
+  <circle cx="485" cy="190" r="142" fill="#5B93D6" fill-opacity=".19" stroke="#5B93D6" stroke-width="2"/>
+  <circle cx="275" cy="370" r="142" fill="#117A5E" fill-opacity=".19" stroke="#117A5E" stroke-width="2"/>
+  <circle cx="485" cy="370" r="142" fill="#4FA98A" fill-opacity=".19" stroke="#4FA98A" stroke-width="2"/>
+  <text x="186" y="116" fill="#2B3139" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">75 LAB</text>
+  <text x="186" y="140" fill="#2B3139" fill-opacity=".62" font-family="Space Grotesk,sans-serif" font-size="14">trade marketing</text>
+  <text x="524" y="116" fill="#2B3139" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">MKT</text>
+  <text x="524" y="140" fill="#2B3139" fill-opacity=".62" font-family="Space Grotesk,sans-serif" font-size="14">marketing e mídia</text>
+  <text x="186" y="446" fill="#2B3139" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">TECH</text>
+  <text x="186" y="470" fill="#2B3139" fill-opacity=".62" font-family="Space Grotesk,sans-serif" font-size="14">software e SaaS</text>
+  <text x="524" y="446" fill="#2B3139" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">3 MÃOS</text>
+  <text x="524" y="470" fill="#2B3139" fill-opacity=".62" font-family="Space Grotesk,sans-serif" font-size="14">livros e representação</text>
+  <text x="380" y="272" fill="#2B3139" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700" text-anchor="middle">o mesmo</text>
+  <text x="380" y="296" fill="#2B3139" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700" text-anchor="middle">cliente</text>
 </svg></div>
 <div class="scroll"><table>
 <thead><tr><th>Encontro</th><th>O que nasce ali</th></tr></thead>
